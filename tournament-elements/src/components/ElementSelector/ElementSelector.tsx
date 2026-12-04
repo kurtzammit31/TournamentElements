@@ -3,12 +3,21 @@ import type { Element } from '../../types/element';
 import { elements } from '../../data/element';
 import ElementCard from '../ElementCard/ElementCard';
 import styles from './ElementSelector.module.css';
+import Divider from '../Divider/Divider';
  
 // Load all elemental PNG icons.
 const elementIcons = import.meta.glob<string>(
     '../../assets/icons/*-icon.png',
     { eager: true, query: '?url', import: 'default' }
 );
+
+const selectorBackgrounds = import.meta.glob<string>(
+    '../../assets/images/character-selection-background.png',
+    { eager: true, query: '?url', import: 'default' }
+);
+
+const selectorBackground =
+    selectorBackgrounds['../../assets/images/character-selection-background.png'];
  
 const ElementSelector: React.FC = () => {
  
@@ -25,17 +34,21 @@ const ElementSelector: React.FC = () => {
             id="elements"
             className={styles.elementSection}
         >
+            {/* Background artwork */}
+            {selectorBackground && (
+                <img
+                    src={selectorBackground}
+                    alt=""
+                    className={styles.backgroundImage}
+                    aria-hidden="true"
+                />
+            )}
+
+            <div className={styles.backgroundOverlay} aria-hidden="true"></div>
             <div className={styles.container}>
                 {/* Section heading */}
                 <div className={styles.heading}>
-                    <div
-                        className={styles.decoration}
-                        aria-hidden="true"
-                    >
-                        <span></span>
-                        <span className={styles.diamond}>✧</span>
-                        <span></span>
-                    </div>
+                    <Divider />
 
                     <p className={styles.subtitle}>
                         Discover Your Power

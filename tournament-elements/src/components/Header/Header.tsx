@@ -12,25 +12,29 @@ const Header: React.FC = () => {
     const closeMenu = () => {
         setIsMenuOpen(false);
     };
+
+    const logoImages = import.meta.glob<string>(
+    '../../assets/images/logo.png',
+    { eager: true, query: '?url', import: 'default' }
+    );
+
+    const logoImage = logoImages['../../assets/images/logo.png'];
  
     return (
         <header className={styles.header}>
             <div className={styles.container}>
-                {/* Temporary game logo */}
+                {/* Game logo */}
                 <a
                     href="#home"
                     className={styles.logo}
-                    onClick={closeMenu}
                     aria-label="Tournament of Elements home"
+                    onClick={closeMenu}
                 >
-                    <span className={styles.logoDecoration}>✧</span>
-                    <span className={styles.logoSmall}>
-                        Tournament of
-                    </span>
-                    <span className={styles.logoLarge}>
-                        Elements
-                    </span>
-                    <span className={styles.logoDecoration}>✧</span>
+                    <img
+                        src={logoImage}
+                        alt="Tournament of Elements"
+                        className={styles.logoImage}
+                    />
                 </a>
 
                 {/* Main navigation */}
@@ -41,8 +45,8 @@ const Header: React.FC = () => {
                         isMenuOpen ? styles.navigationOpen : ''
                     }`}
                 >
-                    <a href="#game" onClick={closeMenu}>
-                        The Game
+                    <a href="#news" onClick={closeMenu}>
+                        News
                     </a>
 
                     <a href="#elements" onClick={closeMenu}>

@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import styles from './Hero.module.css';
+import Divider from '../Divider/Divider';
  
 // Vite searches for the assets without requiring them
 // to exist during the initial development stage.
@@ -78,11 +79,7 @@ const Hero: React.FC = () => {
 
             {/* Main hero content */}
             <div className={styles.content}>
-                <div className={styles.titleDecoration}>
-                    <span></span>
-                    <span className={styles.diamond}>✧</span>
-                    <span></span>
-                </div>
+                <Divider />
 
                 <h1 className={styles.title}>
                     <span className={styles.titleSmall}>
@@ -109,9 +106,9 @@ const Hero: React.FC = () => {
 
             {/* Scroll indicator */}
             <a
-                href="#game"
+                href="#news"
                 className={styles.scrollIndicator}
-                aria-label="Scroll to the game introduction"
+                aria-label="Scroll to the latest news"
             >
                 <span>Discover More</span>
                 <span className={styles.scrollArrow}></span>

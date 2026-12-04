@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './Footer.module.css';
+import Divider from '../Divider/Divider';
  
 const Footer: React.FC = () => {
     // Automatically retrieves the current year.
@@ -14,14 +15,7 @@ const Footer: React.FC = () => {
                     className={styles.logo}
                     aria-label="Tournament of Elements home"
                 >
-                    <div
-                        className={styles.decoration}
-                        aria-hidden="true"
-                    >
-                        <span></span>
-                        <span className={styles.diamond}>✧</span>
-                        <span></span>
-                    </div>
+                    <Divider small />
 
                     <span className={styles.logoTop}>
                         Tournament of
@@ -43,7 +37,7 @@ const Footer: React.FC = () => {
                     aria-label="Footer navigation"
                 >
                     <a href="#home">Home</a>
-                    <a href="#game">The Game</a>
+                    <a href="#news">News</a>
                     <a href="#elements">Elements</a>
                     <a href="#game-modes">Game Modes</a>
                 </nav>
