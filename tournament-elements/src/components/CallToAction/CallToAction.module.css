@@ -97,7 +97,51 @@
  
     padding: 60px 40px 60px 0;
 }
+
+/* Text block that is only as wide as its widest line */
+.inner {
+    width: fit-content;
+    max-width: 100%;
  
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    text-align: center;
+}
+ 
+/* Centres the divider over the text block */
+.inner > img {
+    align-self: center;
+}
+
+/* Description fills the text block without widening it */
+.inner > .description {
+    width: 0;
+    min-width: 100%;
+    max-width: none;
+}
+
+.inner > .title {
+    width: 0;
+    min-width: 100%;
+    max-width: none;
+    align-items: center;
+}
+
+.inner > .subtitle {
+    width: 0;
+    min-width: 100%;
+    max-width: none;
+}
+
+.inner > .tagline {
+    width: 0;
+    min-width: 100%;
+    max-width: none;
+}
+
+
  
 /* ==============================
    Decorative Heading
@@ -402,6 +446,10 @@
         padding: 0 24px 60px;
  
         text-align: center;
+    }
+
+    .inner {
+        align-items: center;
     }
  
     .decoration {

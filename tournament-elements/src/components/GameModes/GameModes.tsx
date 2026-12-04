@@ -1,6 +1,7 @@
 import React from 'react';
 import styles from './GameModes.module.css';
- 
+import Divider from '../Divider/Divider';
+
 // Load game mode artwork if available.
 const gameModeImages = import.meta.glob<string>(
     '../../assets/images/*-battle.jpg',
@@ -21,14 +22,7 @@ const GameModes: React.FC = () => {
         >
             {/* Section heading */}
             <div className={styles.heading}>
-                <div
-                    className={styles.decoration}
-                    aria-hidden="true"
-                >
-                    <span></span>
-                    <span className={styles.diamond}>✧</span>
-                    <span></span>
-                </div>
+                <Divider />
 
                 <p className={styles.subtitle}>
                     Two Paths. One Destiny.

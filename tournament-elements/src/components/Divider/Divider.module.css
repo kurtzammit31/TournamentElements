@@ -1,0 +1,30 @@
+.divider {
+    display: block;
+ 
+    width: clamp(100px, 15vw, 200px);
+    height: auto;
+ 
+    margin: 0 auto 18px;
+ 
+    mix-blend-mode: screen;
+ 
+    pointer-events: none;
+}
+ 
+.small {
+    width: clamp(150px, 10vw, 100px);
+ 
+    margin: 0 auto 14px;
+}
+ 
+@media (max-width: 600px) {
+ 
+    .divider {
+        width: 200px;
+        margin-bottom: 14px;
+    }
+ 
+    .small {
+        width: 160px;
+    }
+}

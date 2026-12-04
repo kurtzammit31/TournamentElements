@@ -13,6 +13,8 @@ const elementIcons = import.meta.glob<string>(
     '../../assets/icons/*-icon.png',
     { eager: true, query: '?url', import: 'default' }
 );
+
+
  
 // Defines the props received from ElementSelector.
 interface ElementCardProps {
@@ -28,7 +30,7 @@ const ElementCard: React.FC<ElementCardProps> = ({ element }) => {
  
     // Find the selected element icon.
     const iconImage = elementIcons[
-        `../../assets/images/${element.icon}`
+        `../../assets/icons/${element.icon}`
     ];
  
     return (

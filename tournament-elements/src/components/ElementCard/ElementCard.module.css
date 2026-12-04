@@ -6,14 +6,18 @@
     position: relative;
  
     width: 100%;
-    min-height: 540px;
+    height: 620px;
  
     display: grid;
     grid-template-columns: 45% 55%;
  
     background-color: var(--color-primary);
  
-    border: 1px solid rgba(168, 181, 197, 0.15);
+    border: 1px solid rgba(212, 180, 119, 0.7);
+    box-shadow:
+        0 0 0 4px rgba(11, 22, 38, 0.6),
+        0 0 0 5px rgba(212, 180, 119, 0.35),
+        0 20px 50px rgba(8, 15, 26, 0.5);
     border-top: 2px solid var(--element-color);
  
     overflow: hidden;
@@ -41,7 +45,7 @@
 }
  
 .subtitle {
-    color: var(--element-color);
+    color: var(--color-accent);
  
     font-size: 10px;
     font-weight: 600;
@@ -311,16 +315,16 @@
     top: 12px;
     left: 12px;
  
-    border-top: 1px solid var(--element-color);
-    border-left: 1px solid var(--element-color);
+    border-top: 1px solid var(--color-accent-light);
+    border-left: 1px solid var(--color-accent-light);
 }
  
 .cornerBottom {
     bottom: 12px;
     right: 12px;
  
-    border-bottom: 1px solid var(--element-color);
-    border-right: 1px solid var(--element-color);
+    border-bottom: 1px solid var(--color-accent-light);
+    border-right: 1px solid var(--color-accent-light);
 }
  
  
@@ -361,6 +365,7 @@
 @media (max-width: 900px) {
     .elementCard {
         grid-template-columns: 55% 45%;
+        height: 660px;
     }
  
     .content {

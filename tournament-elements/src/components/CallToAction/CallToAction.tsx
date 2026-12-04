@@ -1,5 +1,6 @@
 import React from 'react';
 import styles from './CallToAction.module.css';
+import Divider from '../Divider/Divider';
  
 // Load the artwork if it is available.
 const portalImages = import.meta.glob<string>(
@@ -36,51 +37,46 @@ const CallToAction: React.FC = () => {
 
             {/* Call to action content */}
             <div className={styles.content}>
-                <div
-                    className={styles.decoration}
-                    aria-hidden="true"
-                >
-                    <span></span>
-                    <span className={styles.diamond}>✧</span>
-                    <span></span>
-                </div>
+                <div className={styles.inner}>
+                    <Divider small/>
+                
+                    <p className={styles.subtitle}>
+                        Your Destiny Begins
+                    </p>
 
-                <p className={styles.subtitle}>
-                    Your Destiny Begins
-                </p>
+                    <h2 className={styles.title}>
+                        <span>Claim</span> 
+                        <span>Your</span>
+                        <span>Glory</span> 
+                    </h2>
 
-                <h2 className={styles.title}>
-                    <span>Claim</span> 
-                    <span>Your</span>
-                    <span>Glory</span> 
-                </h2>
+                    <p className={styles.description}>
+                        Choose your power. Enter the arena.
+                        Become a legend.
+                    </p>
 
-                <p className={styles.description}>
-                    Choose your power. Enter the arena.
-                    Become a legend.
-                </p>
-
-                {/* Primary call to action */}
-                <a
-                    href="#elements"
-                    className={styles.ctaButton}
-                >
-                    Choose Your Element
-
-                    <span
-                        className={styles.arrow}
-                        aria-hidden="true"
+                    {/* Primary call to action */}
+                    <a
+                        href="#elements"
+                        className={styles.ctaButton}
                     >
-                        →
-                    </span>
-                </a>
+                        Choose Your Element
 
-                <p className={styles.tagline}>
-                    One Element. One Destiny.
-                </p>
+                        <span
+                            className={styles.arrow}
+                            aria-hidden="true"
+                        >
+                            →
+                        </span>
+                    </a>
+
+                    <p className={styles.tagline}>
+                        One Element. One Destiny.
+                    </p>
+                </div>
             </div>
         </section>
     );
-};
+}
  
 export default CallToAction;

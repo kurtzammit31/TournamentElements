@@ -2,7 +2,7 @@ import React from 'react';
  
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
-import GameIntro from './components/GameIntro/GameIntro';
+import LatestNews from './components/LatestNews/LatestNews';
 import ElementSelector from './components/ElementSelector/ElementSelector';
 import GameModes from './components/GameModes/GameModes';
 import CallToAction from './components/CallToAction/CallToAction';
@@ -18,9 +18,9 @@ const App: React.FC = () => {
             <main className={styles.main}>
                 {/* Hero Section */}
                 <Hero />
+                {/* Latest News */}
+                <LatestNews />
 
-                {/* Game Introduction */}
-                <GameIntro />
 
                 {/* Element Selection and Character Showcase */}
                 <ElementSelector />
