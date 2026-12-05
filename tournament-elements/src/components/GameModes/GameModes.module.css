@@ -1,547 +1,578 @@
 /* ==============================
    Game Modes Section
    ============================== */
- 
+
 .gameModesSection {
     position: relative;
- 
+
     width: 100%;
-    padding: 80px 0 0;
- 
+    padding: 90px 0 100px;
+
     background-color: var(--color-primary);
- 
+
     overflow: hidden;
+    isolation: isolate;
 }
- 
- 
+
+.container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1400px;
+
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+
+/* ==============================
+   Background Pattern
+   ============================== */
+
+.backgroundImage {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.backgroundOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    background:
+        /* Calms the pattern behind the cards */
+        radial-gradient(
+            ellipse 60% 55% at 50% 60%,
+            rgba(11, 22, 38, 0.7) 0%,
+            transparent 100%
+        ),
+        /* Long fade from the element section above */
+        linear-gradient(
+            to bottom,
+            var(--color-primary) 0%,
+            rgba(11, 22, 38, 0.6) 12%,
+            transparent 30%,
+            transparent 85%,
+            var(--color-primary) 100%
+        );
+}
+
+
 /* ==============================
    Section Heading
    ============================== */
- 
+
 .heading {
     display: flex;
     flex-direction: column;
     align-items: center;
- 
-    padding: 0 24px;
-    margin-bottom: 50px;
- 
+
     text-align: center;
+
+    margin-bottom: 50px;
 }
- 
-.decoration {
-    display: flex;
-    align-items: center;
-    justify-content: center;
- 
-    gap: 14px;
-    margin-bottom: 20px;
-}
- 
-.decoration span:not(.diamond) {
-    width: 60px;
-    height: 1px;
- 
-    background: linear-gradient(
-        to right,
-        transparent,
-        var(--color-accent)
-    );
-}
- 
-.decoration span:last-child {
-    transform: rotate(180deg);
-}
- 
-.diamond {
-    color: var(--color-accent-light);
-    font-size: 24px;
- 
-    text-shadow: 0 0 12px rgba(212, 180, 119, 0.5);
-}
- 
+
 .subtitle {
     margin-bottom: 12px;
- 
+
     color: var(--color-accent);
- 
+
     font-size: 11px;
     font-weight: 500;
- 
+
     letter-spacing: 3px;
     text-transform: uppercase;
 }
- 
+
 .title {
     color: var(--color-text);
- 
+
     font-family: var(--font-heading);
     font-size: clamp(28px, 4vw, 56px);
     font-weight: 500;
- 
+
     letter-spacing: 2px;
     line-height: 1.3;
     text-transform: uppercase;
 }
- 
+
 .description {
     max-width: 600px;
- 
+
     margin-top: 18px;
- 
+
     color: var(--color-text-muted);
- 
+
     font-size: 14px;
     line-height: 1.8;
 }
- 
- 
+
+
 /* ==============================
    Game Modes Grid
    ============================== */
- 
+
 .modesGrid {
     display: grid;
- 
     grid-template-columns: repeat(2, minmax(0, 1fr));
- 
-    width: 100%;
- 
-    border-top: 1px solid rgba(212, 180, 119, 0.25);
-    border-bottom: 1px solid rgba(212, 180, 119, 0.25);
+
+    gap: 44px;
 }
- 
- 
+
+
 /* ==============================
    Game Mode Cards
+   Card: glow (not clipped)
+   Frame: coloured border with cut corners
+   Inner: card background and content
    ============================== */
- 
+
 .modeCard {
+    --corner: 22px;
+
     position: relative;
- 
+
     min-width: 0;
-    min-height: 620px;
- 
+
+    filter: drop-shadow(
+        0 0 14px color-mix(
+            in srgb,
+            var(--mode-accent) 25%,
+            transparent
+        )
+    );
+
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
+}
+
+/* PvP colour theme */
+
+.pvpCard {
+    --mode-accent: #E0A45E;
+}
+
+/* PvE colour theme */
+
+.pveCard {
+    --mode-accent: #5BB8EE;
+}
+
+.modeFrame,
+.modeInner {
+    clip-path: polygon(
+        var(--corner) 0,
+        calc(100% - var(--corner)) 0,
+        100% var(--corner),
+        100% calc(100% - var(--corner)),
+        calc(100% - var(--corner)) 100%,
+        var(--corner) 100%,
+        0 calc(100% - var(--corner)),
+        0 var(--corner)
+    );
+}
+
+.modeFrame {
+    height: 100%;
+    padding: 1.5px;
+
+    background: linear-gradient(
+        160deg,
+        var(--mode-accent),
+        color-mix(in srgb, var(--mode-accent) 45%, transparent) 50%,
+        var(--mode-accent)
+    );
+}
+
+.modeInner {
+    height: 100%;
+
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
- 
-    padding: 50px;
- 
-    overflow: hidden;
-    isolation: isolate;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 100%,
+            color-mix(in srgb, var(--mode-accent) 12%, transparent),
+            transparent 70%
+        ),
+        var(--color-primary);
 }
- 
-/* PvP colour theme */
- 
-.pvpCard {
-    --mode-accent: #E6A06B;
- 
-    background: radial-gradient(
-        ellipse at 50% 20%,
-        #59312A,
-        #0B1626 80%
-    );
- 
-    border-right: 1px solid rgba(212, 180, 119, 0.25);
-}
- 
-/* PvE colour theme */
- 
-.pveCard {
-    --mode-accent: #8FC8E8;
- 
-    background: radial-gradient(
-        ellipse at 50% 20%,
-        #244D65,
-        #0B1626 80%
-    );
-}
- 
- 
+
+
 /* ==============================
-   Background Artwork
+   Mode Artwork
    ============================== */
- 
+
+.imageContainer {
+    position: relative;
+
+    height: 360px;
+
+    /* Temporary background until artwork is added */
+    background: radial-gradient(
+        ellipse at 50% 40%,
+        color-mix(in srgb, var(--mode-accent) 30%, transparent),
+        var(--color-primary) 80%
+    );
+
+    overflow: hidden;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 45%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 45%,
+        transparent 100%
+    );
+}
+
 .modeImage {
     position: absolute;
     inset: 0;
-    z-index: -2;
- 
+
     width: 100%;
     height: 100%;
- 
+
     object-fit: cover;
     object-position: center;
- 
-    transition:
-        transform 0.7s ease,
-        filter 0.7s ease;
+
+    transition: transform 0.7s ease;
 }
- 
- 
-/* ==============================
-   Image Overlay
-   ============================== */
- 
-.overlay {
+
+/* Fades the artwork into the card */
+.imageOverlay {
     position: absolute;
     inset: 0;
-    z-index: -1;
- 
+
     pointer-events: none;
- 
+
     background: linear-gradient(
-        to top,
-        rgba(8, 15, 26, 1) 0%,
-        rgba(8, 15, 26, 0.95) 15%,
-        rgba(8, 15, 26, 0.75) 35%,
-        rgba(8, 15, 26, 0.15) 70%,
-        rgba(8, 15, 26, 0.1) 100%
+        to bottom,
+        transparent 45%,
+        rgba(11, 22, 38, 0.6) 75%,
+        var(--color-primary) 100%
     );
- 
-    transition: opacity 0.4s ease;
 }
- 
- 
+
+
 /* ==============================
-   Mode Number
+   Mode Information
    ============================== */
- 
-.modeNumber {
-    position: absolute;
- 
-    top: 30px;
-    left: 35px;
- 
-    color: rgba(255, 255, 255, 0.65);
- 
-    font-family: var(--font-heading);
-    font-size: 32px;
- 
-    letter-spacing: 3px;
-}
- 
- 
-/* ==============================
-   Game Mode Information
-   ============================== */
- 
+
 .modeContent {
     position: relative;
- 
-    width: 100%;
-    max-width: 650px;
- 
-    margin: 0 auto;
+
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: -40px;
+    padding: 0 40px 36px;
+
+    text-align: center;
 }
- 
+
+/* Label with a line on each side */
 .modeLabel {
-    display: inline-block;
- 
-    margin-bottom: 14px;
- 
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+    margin-bottom: 10px;
+
     color: var(--mode-accent);
- 
+
     font-size: 11px;
     font-weight: 600;
- 
+
     letter-spacing: 3px;
     text-transform: uppercase;
 }
- 
-.modeTitle {
-    color: var(--color-text);
- 
-    font-family: var(--font-heading);
-    font-size: clamp(28px, 3.5vw, 52px);
-    font-weight: 500;
- 
-    line-height: 1.3;
-    letter-spacing: 1px;
-    text-transform: uppercase;
- 
-    transition: color 0.3s ease;
-}
- 
-.modeDivider {
-    width: 80px;
-    height: 1px;
- 
-    margin: 22px 0;
- 
-    background-color: var(--mode-accent);
- 
-    transition: width 0.4s ease;
-}
- 
-.modeDescription {
-    max-width: 520px;
- 
-    color: var(--color-text-muted);
- 
-    font-size: 14px;
-    line-height: 1.9;
-}
- 
- 
-/* ==============================
-   Game Mode Features
-   ============================== */
- 
-.features {
-    display: flex;
-    flex-wrap: wrap;
- 
-    gap: 10px;
-    margin-top: 26px;
-}
- 
-.features span {
-    display: inline-block;
- 
-    padding: 9px 12px;
- 
-    border: 1px solid color-mix(
-        in srgb,
-        var(--mode-accent) 35%,
-        transparent
-    );
- 
-    background-color: rgba(8, 15, 26, 0.5);
- 
-    color: var(--color-text-muted);
- 
-    font-size: 10px;
-    font-weight: 500;
- 
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
- 
-    transition:
-        color 0.3s ease,
-        border-color 0.3s ease;
-}
- 
- 
-/* ==============================
-   Decorative Bottom Accent
-   ============================== */
- 
-.modeCard::after {
+
+.modeLabel::before,
+.modeLabel::after {
     content: '';
- 
-    position: absolute;
- 
-    bottom: 0;
-    left: 0;
- 
-    width: 100%;
-    height: 2px;
- 
+
+    width: 40px;
+    height: 1px;
+
     background: linear-gradient(
         to right,
         transparent,
-        var(--mode-accent),
+        var(--mode-accent)
+    );
+}
+
+.modeLabel::after {
+    transform: rotate(180deg);
+}
+
+.modeTitle {
+    color: var(--color-text);
+
+    font-family: var(--font-heading);
+    font-size: clamp(26px, 2.8vw, 40px);
+    font-weight: 500;
+
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.modeDescription {
+    max-width: 560px;
+
+    margin-top: 14px;
+
+    color: var(--color-text-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ==============================
+   Game Mode Features
+   ============================== */
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.features span {
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--mode-accent) 50%,
         transparent
     );
- 
-    opacity: 0.4;
- 
-    transition: opacity 0.3s ease;
+    border-radius: 999px;
+
+    background-color: rgba(8, 15, 26, 0.6);
+
+    color: var(--color-text);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
- 
- 
+
+
 /* ==============================
    Hover Effects
    ============================== */
- 
+
 @media (hover: hover) {
- 
+
+    .modeCard:hover {
+        transform: translateY(-6px);
+
+        filter: drop-shadow(
+            0 0 24px color-mix(
+                in srgb,
+                var(--mode-accent) 45%,
+                transparent
+            )
+        );
+    }
+
     .modeCard:hover .modeImage {
-        transform: scale(1.06);
-        filter: brightness(1.1);
+        transform: scale(1.05);
     }
- 
-    .modeCard:hover .modeTitle {
-        color: var(--mode-accent);
-    }
- 
-    .modeCard:hover .modeDivider {
-        width: 140px;
-    }
- 
+
     .modeCard:hover .features span {
-        color: var(--color-text);
         border-color: var(--mode-accent);
-    }
- 
-    .modeCard:hover::after {
-        opacity: 1;
+
+        box-shadow: 0 0 10px color-mix(
+            in srgb,
+            var(--mode-accent) 25%,
+            transparent
+        );
     }
 }
- 
- 
+
+
 /* ==============================
    Smaller Desktop Screens
    ============================== */
- 
-@media (max-width: 1200px) {
- 
-    .modeCard {
-        min-height: 580px;
-        padding: 35px;
+
+@media (max-width: 1100px) {
+
+    .container {
+        padding: 0 24px;
     }
- 
-    .modeNumber {
-        left: 30px;
+
+    .modesGrid {
+        gap: 24px;
     }
- 
-    .features {
-        gap: 8px;
+
+    .imageContainer {
+        height: 260px;
     }
- 
+
+    .modeContent {
+        padding: 0 26px 30px;
+    }
+
     .features span {
+        padding: 7px 12px;
+
         font-size: 9px;
-        padding: 8px 10px;
     }
 }
- 
- 
+
+
 /* ==============================
    Tablets
    ============================== */
- 
+
 @media (max-width: 900px) {
- 
+
     .gameModesSection {
-        padding-top: 60px;
+        padding: 70px 0;
     }
- 
+
     .heading {
         margin-bottom: 35px;
     }
- 
+
+    /* Cards stacked */
     .modesGrid {
         grid-template-columns: 1fr;
+
+        max-width: 620px;
+
+        margin: 0 auto;
     }
- 
-    .modeCard {
-        min-height: 560px;
-        padding: 40px;
-    }
- 
-    .pvpCard {
-        border-right: none;
-        border-bottom: 1px solid rgba(212, 180, 119, 0.25);
-    }
- 
-    .modeTitle {
-        font-size: clamp(32px, 5vw, 48px);
-    }
- 
-    .modeContent {
-        max-width: 100%;
+
+    .imageContainer {
+        height: 300px;
     }
 }
- 
- 
+
+
 /* ==============================
    Mobile Devices
    ============================== */
- 
+
 @media (max-width: 600px) {
- 
+
     .gameModesSection {
-        padding-top: 45px;
+        padding: 50px 0 60px;
     }
- 
-    .heading {
+
+    .container {
         padding: 0 16px;
+    }
+
+    .heading {
         margin-bottom: 30px;
     }
- 
+
     .subtitle {
         font-size: 9px;
         letter-spacing: 2px;
     }
- 
+
     .title {
         font-size: 28px;
         letter-spacing: 1px;
     }
- 
+
     .description {
         font-size: 13px;
     }
- 
+
+    .backgroundImage {
+        opacity: 0.3;
+    }
+
     .modeCard {
-        min-height: 520px;
-        padding: 25px 20px;
+        --corner: 16px;
     }
- 
-    .modeNumber {
-        top: 20px;
-        left: 20px;
- 
-        font-size: 24px;
+
+    .imageContainer {
+        height: 220px;
     }
- 
+
+    .modeContent {
+        margin-top: -30px;
+        padding: 0 20px 26px;
+    }
+
     .modeLabel {
+        gap: 10px;
+
         font-size: 9px;
         letter-spacing: 2px;
     }
- 
-    .modeTitle {
-        font-size: clamp(26px, 7vw, 36px);
+
+    .modeLabel::before,
+    .modeLabel::after {
+        width: 24px;
     }
- 
-    .modeDivider {
-        margin: 16px 0;
-    }
- 
+
     .modeDescription {
         font-size: 13px;
-        line-height: 1.8;
+        line-height: 1.7;
     }
- 
+
     .features {
         gap: 8px;
         margin-top: 20px;
     }
- 
-    .features span {
-        font-size: 9px;
-        padding: 7px 9px;
-    }
- 
-    .overlay {
-        background: linear-gradient(
-            to top,
-            rgba(8, 15, 26, 1) 0%,
-            rgba(8, 15, 26, 0.95) 20%,
-            rgba(8, 15, 26, 0.65) 45%,
-            transparent 85%
-        );
-    }
 }
- 
- 
+
+
 /* ==============================
    Accessibility
    ============================== */
- 
+
 @media (prefers-reduced-motion: reduce) {
- 
+
+    .modeCard,
     .modeImage,
-    .modeTitle,
-    .modeDivider,
-    .overlay,
-    .features span,
-    .modeCard::after {
+    .features span {
         transition: none;
     }
- 
+
+    .modeCard:hover,
     .modeCard:hover .modeImage {
         transform: none;
     }

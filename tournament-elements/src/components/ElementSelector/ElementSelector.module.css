@@ -6,7 +6,7 @@
     position: relative;
  
     width: 100%;
-    padding: 70px 0 90px;
+    padding: 70px 0 140px;
  
     background-color: var(--color-background);
  
@@ -63,7 +63,8 @@
             to bottom,
             var(--color-background) 0%,
             transparent 8%,
-            transparent 90%,
+            transparent 72%,
+            rgba(11, 22, 38, 0.6) 88%,
             var(--color-primary) 100%
         );
 }
