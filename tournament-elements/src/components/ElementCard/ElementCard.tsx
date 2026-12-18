@@ -1,44 +1,31 @@
 import React from 'react';
 import type { Element } from '../../types/element';
 import styles from './ElementCard.module.css';
- 
-// Load character artwork.
+
+// Loads the character art and icons so they can be found by file name.
 const characterImages = import.meta.glob<string>(
     '../../assets/images/*-character.png',
     { eager: true, query: '?url', import: 'default' }
 );
- 
-// Load elemental PNG icons.
+
 const elementIcons = import.meta.glob<string>(
     '../../assets/icons/*-icon.png',
     { eager: true, query: '?url', import: 'default' }
 );
 
-
- 
-// Defines the props received from ElementSelector.
+// The props received from ElementSelector.
 interface ElementCardProps {
     element: Element;
 }
- 
+
 const ElementCard: React.FC<ElementCardProps> = ({ element }) => {
- 
-    // Find the selected character image.
-    const characterImage = characterImages[
-        `../../assets/images/${element.characterImage}`
-    ];
- 
-    // Find the selected element icon.
-    const iconImage = elementIcons[
-        `../../assets/icons/${element.icon}`
-    ];
- 
+    const characterImage = characterImages[`../../assets/images/${element.characterImage}`];
+    const iconImage = elementIcons[`../../assets/icons/${element.icon}`];
+
     return (
         <article
             className={styles.elementCard}
-            style={{
-                '--element-color': element.color
-            } as React.CSSProperties}
+            style={{ '--element-color': element.color } as React.CSSProperties}
             aria-label={`${element.name} element details`}
         >
             {/* Element information */}
@@ -46,53 +33,26 @@ const ElementCard: React.FC<ElementCardProps> = ({ element }) => {
                 <p className={styles.subtitle}>
                     Elemental Power — {String(element.id).padStart(2, '0')}
                 </p>
+                <h3 className={styles.title}>{element.name}</h3>
+                <p className={styles.combatStyle}>{element.combatStyle}</p>
+                <p className={styles.description}>{element.description}</p>
 
-                <h3 className={styles.title}>
-                    {element.name}
-                </h3>
+                <div className={styles.divider} aria-hidden="true"></div>
 
-                <p className={styles.combatStyle}>
-                    {element.combatStyle}
-                </p>
-
-                <p className={styles.description}>
-                    {element.description}
-                </p>
-
-                <div
-                    className={styles.divider}
-                    aria-hidden="true"
-                ></div>
-
-                {/* Element abilities */}
+                {/* Abilities */}
                 <div className={styles.abilities}>
-                    <h4 className={styles.abilitiesTitle}>
-                        Signature Abilities
-                    </h4>
+                    <h4 className={styles.abilitiesTitle}>Signature Abilities</h4>
 
                     <ul className={styles.abilityList}>
                         {element.abilities.map((ability) => (
-                            <li
-                                key={ability.id}
-                                className={styles.ability}
-                            >
-                                {/* Element PNG icon */}
+                            <li key={ability.id} className={styles.ability}>
                                 <div className={styles.abilityIcon}>
-                                    <img
-                                        src={iconImage}
-                                        alt=""
-                                        className={styles.abilityIconImage}
-                                    />
+                                    <img src={iconImage} alt="" className={styles.abilityIconImage} />
                                 </div>
 
                                 <div className={styles.abilityContent}>
-                                    <h5 className={styles.abilityName}>
-                                        {ability.name}
-                                    </h5>
-
-                                    <p className={styles.abilityDescription}>
-                                        {ability.description}
-                                    </p>
+                                    <h5 className={styles.abilityName}>{ability.name}</h5>
+                                    <p className={styles.abilityDescription}>{ability.description}</p>
                                 </div>
                             </li>
                         ))}
@@ -102,40 +62,20 @@ const ElementCard: React.FC<ElementCardProps> = ({ element }) => {
 
             {/* Character artwork */}
             <div className={styles.characterContainer}>
-                {characterImage ? (
-                    <img
-                        src={characterImage}
-                        alt={`${element.name} elemental warrior`}
-                        className={styles.characterImage}
-                        loading="lazy"
-                    />
-                ) : (
-                    /* PNG fallback if character artwork is missing */
-                    <img
-                        src={iconImage}
-                        alt=""
-                        className={styles.characterPlaceholder}
-                    />
-                )}
-
-                <div
-                    className={styles.characterOverlay}
-                    aria-hidden="true"
-                ></div>
+                <img
+                    src={characterImage}
+                    alt={`${element.name} elemental warrior`}
+                    className={styles.characterImage}
+                    loading="lazy"
+                />
+                <div className={styles.characterOverlay} aria-hidden="true"></div>
             </div>
 
-            {/* Decorative corner accents */}
-            <span
-                className={styles.cornerTop}
-                aria-hidden="true"
-            ></span>
-
-            <span
-                className={styles.cornerBottom}
-                aria-hidden="true"
-            ></span>
+            {/* Decorative corners */}
+            <span className={styles.cornerTop} aria-hidden="true"></span>
+            <span className={styles.cornerBottom} aria-hidden="true"></span>
         </article>
     );
 };
- 
+
 export default ElementCard;

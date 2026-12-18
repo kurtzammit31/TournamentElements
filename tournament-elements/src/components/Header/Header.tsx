@@ -1,38 +1,28 @@
 import React, { useState } from 'react';
+import logoImage from '../../assets/images/logo.png';
 import styles from './Header.module.css';
- 
+
+// Navigation links shown in the header.
+const navLinks = [
+    { label: 'News', href: '#news' },
+    { label: 'Elements', href: '#elements' },
+    { label: 'Game Modes', href: '#game-modes' }
+];
+
 const Header: React.FC = () => {
-    // Controls whether the mobile navigation menu is open
-    const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
- 
-    const toggleMenu = () => {
-        setIsMenuOpen(prev => !prev);
-    };
- 
-    const closeMenu = () => {
-        setIsMenuOpen(false);
-    };
+    // Controls whether the mobile menu is open.
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
 
-    const logoImages = import.meta.glob<string>(
-    '../../assets/images/logo.png',
-    { eager: true, query: '?url', import: 'default' }
-    );
+    const closeMenu = () => setIsMenuOpen(false);
 
-    const logoImage = logoImages['../../assets/images/logo.png'];
- 
     return (
         <header className={styles.header}>
             <div className={styles.container}>
                 {/* Game logo */}
-                <a
-                    href="#home"
-                    className={styles.logo}
-                    aria-label="Tournament of Elements home"
-                    onClick={closeMenu}
-                >
+                <a href="#home" className={styles.logo} onClick={closeMenu}>
                     <img
                         src={logoImage}
-                        alt="Tournament of Elements"
+                        alt="Tournament of Elements home"
                         className={styles.logoImage}
                     />
                 </a>
@@ -41,45 +31,31 @@ const Header: React.FC = () => {
                 <nav
                     id="main-navigation"
                     aria-label="Main navigation"
-                    className={`${styles.navigation} ${
-                        isMenuOpen ? styles.navigationOpen : ''
-                    }`}
+                    className={`${styles.navigation} ${isMenuOpen ? styles.navigationOpen : ''}`}
                 >
-                    <a href="#news" onClick={closeMenu}>
-                        News
-                    </a>
+                    {navLinks.map((link) => (
+                        <a key={link.href} href={link.href} onClick={closeMenu}>
+                            {link.label}
+                        </a>
+                    ))}
 
-                    <a href="#elements" onClick={closeMenu}>
-                        Elements
-                    </a>
-
-                    <a href="#game-modes" onClick={closeMenu}>
-                        Game Modes
-                    </a>
-
-                    {/* CTA displayed inside the mobile menu */}
-                    <a
-                        href="#join"
-                        className={styles.mobileJoinButton}
-                        onClick={closeMenu}
-                    >
+                    {/* Join button inside the mobile menu */}
+                    <a href="#join" className={styles.mobileJoinButton} onClick={closeMenu}>
                         Join the Tournament
                     </a>
                 </nav>
 
-                {/* Desktop call-to-action button */}
+                {/* Join button on desktop */}
                 <a href="#join" className={styles.joinButton}>
                     Join the Tournament
                     <span aria-hidden="true">›</span>
                 </a>
 
-                {/* Mobile hamburger menu */}
+                {/* Hamburger button on mobile */}
                 <button
                     type="button"
-                    className={`${styles.menuButton} ${
-                        isMenuOpen ? styles.menuButtonOpen : ''
-                    }`}
-                    onClick={toggleMenu}
+                    className={`${styles.menuButton} ${isMenuOpen ? styles.menuButtonOpen : ''}`}
+                    onClick={() => setIsMenuOpen(!isMenuOpen)}
                     aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
                     aria-expanded={isMenuOpen}
                     aria-controls="main-navigation"
@@ -88,10 +64,9 @@ const Header: React.FC = () => {
                     <span></span>
                     <span></span>
                 </button>
-
             </div>
         </header>
     );
 };
- 
+
 export default Header;

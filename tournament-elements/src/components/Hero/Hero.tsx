@@ -1,107 +1,70 @@
 import React, { useRef, useState } from 'react';
-import styles from './Hero.module.css';
+import heroBackground from '../../assets/images/hero-background.jpg';
+import heroTrailer from '../../assets/videos/hero-trailer.mp4';
 import Divider from '../Divider/Divider';
- 
-// Vite searches for the assets without requiring them
-// to exist during the initial development stage.
-const heroImages = import.meta.glob<string>(
-    '../../assets/images/hero-background.jpg',
-    { eager: true, query: '?url', import: 'default' }
-);
- 
-const heroVideos = import.meta.glob<string>(
-    '../../assets/videos/hero-trailer.mp4',
-    { eager: true, query: '?url', import: 'default' }
-);
- 
-const heroBackground =
-    heroImages['../../assets/images/hero-background.jpg'];
- 
-const heroTrailer =
-    heroVideos['../../assets/videos/hero-trailer.mp4'];
- 
+import styles from './Hero.module.css';
+
 const Hero: React.FC = () => {
-    // Reference to the background video element
+    // Gives direct access to the video element.
     const videoRef = useRef<HTMLVideoElement>(null);
- 
-    // Tracks whether the video is currently playing
-    const [isPlaying, setIsPlaying] = useState<boolean>(false);
- 
-    const toggleVideo = async () => {
+
+    // Tracks whether the video is playing.
+    const [isPlaying, setIsPlaying] = useState(false);
+
+    // Plays the video if paused, otherwise pauses it.
+    const toggleVideo = () => {
         const video = videoRef.current;
- 
         if (!video) return;
- 
+
         if (video.paused) {
-            try {
-                await video.play();
-            } catch (error) {
-                console.error('Unable to play the video:', error);
-            }
+            video.play();
         } else {
             video.pause();
         }
     };
- 
+
     return (
         <section id="home" className={styles.hero}>
-            {/* Background image */}
-            {heroBackground && (
-                <img
-                    src={heroBackground}
-                    alt=""
-                    className={styles.backgroundImage}
-                    aria-hidden="true"
-                />
-            )}
+            {/* Background image and looping trailer */}
+            <img
+                src={heroBackground}
+                alt=""
+                aria-hidden="true"
+                className={styles.backgroundImage}
+            />
 
-            {/* Background gameplay and cinematic video */}
-            {heroTrailer && (
-                <video
-                    ref={videoRef}
-                    className={styles.backgroundVideo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    poster={heroBackground}
-                    onPlay={() => setIsPlaying(true)}
-                    onPause={() => setIsPlaying(false)}
-                    onError={() => setIsPlaying(false)}
-                    aria-hidden="true"
-                >
-                    <source src={heroTrailer} type="video/mp4" />
-                </video>
-            )}
+            <video
+                ref={videoRef}
+                src={heroTrailer}
+                poster={heroBackground}
+                className={styles.backgroundVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
+                aria-hidden="true"
+            />
 
-            {/* Dark overlay to improve text readability */}
-            <div className={styles.overlay}></div>
+            {/* Dark overlay so the text is readable */}
+            <div className={styles.overlay} aria-hidden="true"></div>
 
-            {/* Main hero content */}
+            {/* Title and button */}
             <div className={styles.content}>
                 <Divider />
 
                 <h1 className={styles.title}>
-                    <span className={styles.titleSmall}>
-                        Tournament of
-                    </span>
-
-                    <span className={styles.titleLarge}>
-                        Elements
-                    </span>
+                    <span className={styles.titleSmall}>Tournament of</span>
+                    <span className={styles.titleLarge}>Elements</span>
                 </h1>
 
-                <p className={styles.tagline}>
-                    One Element. One Destiny.
-                </p>
+                <p className={styles.tagline}>One Element. One Destiny.</p>
 
-                <a
-                    href="#game"
-                    className={styles.exploreButton}
-                >
+                <button type="button" className={styles.exploreButton}>
                     Explore the Tournament
                     <span aria-hidden="true">›</span>
-                </a>
+                </button>
             </div>
 
             {/* Scroll indicator */}
@@ -114,25 +77,17 @@ const Hero: React.FC = () => {
                 <span className={styles.scrollArrow}></span>
             </a>
 
-            {/* Video controls */}
-            {heroTrailer && (
-                <button
-                    type="button"
-                    className={styles.videoControl}
-                    onClick={toggleVideo}
-                    aria-label={
-                        isPlaying
-                            ? 'Pause background video'
-                            : 'Play background video'
-                    }
-                >
-                    <span aria-hidden="true">
-                        {isPlaying ? 'Ⅱ' : '▶'}
-                    </span>
-                </button>
-            )}
+            {/* Play / pause button */}
+            <button
+                type="button"
+                className={styles.videoControl}
+                onClick={toggleVideo}
+                aria-label={isPlaying ? 'Pause background video' : 'Play background video'}
+            >
+                <span aria-hidden="true">{isPlaying ? 'Ⅱ' : '▶'}</span>
+            </button>
         </section>
     );
 };
- 
+
 export default Hero;
