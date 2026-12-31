@@ -200,7 +200,7 @@
     .title { font-size: 28px; letter-spacing: 1px; }
     .description { font-size: 13px; }
     .backgroundImage { opacity: 0.3; }
-    .newsGrid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 230px; gap: 12px; }
+    .newsGrid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: minmax(230px, auto); gap: 12px; }
     .featured { grid-column: auto; grid-row: auto; min-height: 380px; }
     .featured .newsContent { padding: 24px 22px; }
     .featured .newsTitle { font-size: 24px; }

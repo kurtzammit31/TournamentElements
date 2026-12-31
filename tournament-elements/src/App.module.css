@@ -12,6 +12,13 @@
     --content-max-width: 1440px;
 }
 
+/* Removes the browser's default spacing, so only our own margins count */
+:global(*), :global(*::before), :global(*::after) {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
 /* Base page styles */
 :global(html) {
     scroll-behavior: smooth;
