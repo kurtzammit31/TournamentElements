@@ -1,7 +1,7 @@
 import React from 'react';
-import backgroundImage from '../../assets/images/news-background.jpg';
-import pvpImage from '../../assets/images/pvp-battle.jpg';
-import pveImage from '../../assets/images/pve-battle.jpg';
+import backgroundImage from '../../assets/images/news-background.webp';
+import pvpImage from '../../assets/images/pvp-battle.webp';
+import pveImage from '../../assets/images/pve-battle.webp';
 import Divider from '../Divider/Divider';
 import styles from './GameModes.module.css';
 

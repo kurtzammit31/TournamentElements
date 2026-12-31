@@ -1,10 +1,13 @@
-import React from 'react';
-import coverImage from '../../assets/images/game-cover.png';
-import backgroundImage from '../../assets/images/callToAction-background.jpg';
+import React, { useState } from 'react';
+import coverImage from '../../assets/images/game-cover.webp';
+import backgroundImage from '../../assets/images/callToAction-background.webp';
 import Divider from '../Divider/Divider';
 import styles from './CallToAction.module.css';
 
 const CallToAction: React.FC = () => {
+    // Shows a short note when Buy Now is clicked, because the game is not real.
+    const [showNote, setShowNote] = useState(false);
+
     return (
         <section id="join" className={styles.ctaSection}>
             {/* Background scenery and overlay */}
@@ -35,10 +38,16 @@ const CallToAction: React.FC = () => {
                         Your journey to becoming an elemental champion begins here.
                     </p>
 
-                    <button type="button" className={styles.buyButton}>
+                    <button type="button" className={styles.buyButton} onClick={() => setShowNote(true)}>
                         Buy Now
                         <span className={styles.arrow} aria-hidden="true">→</span>
                     </button>
+
+                    {showNote && (
+                        <p role="status" className={styles.note}>
+                            This is a fictional game, so it is not for sale.
+                        </p>
+                    )}
 
                     <p className={styles.tagline}>One Element. One Destiny.</p>
                 </div>

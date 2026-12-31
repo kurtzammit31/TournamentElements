@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { elements } from '../../data/element';
-import backgroundImage from '../../assets/images/character-selection-background.png';
+import backgroundImage from '../../assets/images/character-selection-background.webp';
 import ElementCard from '../ElementCard/ElementCard';
 import Divider from '../Divider/Divider';
 import styles from './ElementSelector.module.css';
 
 // Loads all 8 element icons so they can be found by file name.
 const elementIcons = import.meta.glob<string>(
-    '../../assets/icons/*-icon.png',
+    '../../assets/icons/*-icon.webp',
     { eager: true, query: '?url', import: 'default' }
 );
 

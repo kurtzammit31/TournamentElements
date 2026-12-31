@@ -4,12 +4,12 @@ import styles from './ElementCard.module.css';
 
 // Loads the character art and icons so they can be found by file name.
 const characterImages = import.meta.glob<string>(
-    '../../assets/images/*-character.png',
+    '../../assets/images/*-character.webp',
     { eager: true, query: '?url', import: 'default' }
 );
 
 const elementIcons = import.meta.glob<string>(
-    '../../assets/icons/*-icon.png',
+    '../../assets/icons/*-icon.webp',
     { eager: true, query: '?url', import: 'default' }
 );
 

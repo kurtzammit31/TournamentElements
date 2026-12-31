@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import logoImage from '../../assets/images/logo.png';
+import logoImage from '../../assets/images/logo.webp';
 import styles from './Header.module.css';
 
 // Navigation links shown in the header.

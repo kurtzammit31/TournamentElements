@@ -5,12 +5,12 @@ export const elements: Element[] = [
     {
         id: 1,
         name: 'Fire',
-        icon: 'fire-icon.png',
+        icon: 'fire-icon.webp',
         color: '#F28C45',
         combatStyle: 'Aggression & Destruction',
         description:
             'Unleash devastating flames and explosive attacks. Fire rewards aggressive fighters who overwhelm their opponents with relentless offensive power.',
-        characterImage: 'fire-character.png',
+        characterImage: 'fire-character.webp',
         abilities: [
             {
                 id: 1,
@@ -32,12 +32,12 @@ export const elements: Element[] = [
     {
         id: 2,
         name: 'Water',
-        icon: 'water-icon.png',
+        icon: 'water-icon.webp',
         color: '#4CA9EF',
         combatStyle: 'Adaptability & Control',
         description:
             'Command powerful currents and flowing attacks. Water allows fighters to adapt to their opponents and control the battlefield.',
-        characterImage: 'water-character.png',
+        characterImage: 'water-character.webp',
         abilities: [
             {
                 id: 1,
@@ -59,12 +59,12 @@ export const elements: Element[] = [
     {
         id: 3,
         name: 'Earth',
-        icon: 'earth-icon.png',
+        icon: 'earth-icon.webp',
         color: '#9AB66C',
         combatStyle: 'Strength & Defence',
         description:
             'Harness the strength of stone and nature. Earth fighters withstand powerful attacks and dominate opponents through resilience.',
-        characterImage: 'earth-character.png',
+        characterImage: 'earth-character.webp',
         abilities: [
             {
                 id: 1,
@@ -86,12 +86,12 @@ export const elements: Element[] = [
     {
         id: 4,
         name: 'Air',
-        icon: 'air-icon.png',
+        icon: 'air-icon.webp',
         color: '#C5DDE3',
         combatStyle: 'Speed & Agility',
         description:
             'Master the movement of the wind. Air fighters rely on agility, rapid attacks and unpredictable movements to outmanoeuvre opponents.',
-        characterImage: 'air-character.png',
+        characterImage: 'air-character.webp',
         abilities: [
             {
                 id: 1,
@@ -113,12 +113,12 @@ export const elements: Element[] = [
     {
         id: 5,
         name: 'Lightning',
-        icon: 'lightning-icon.png',
+        icon: 'lightning-icon.webp',
         color: '#B49AFA',
         combatStyle: 'Speed & Burst Damage',
         description:
             'Channel devastating electrical energy. Lightning fighters specialise in rapid strikes and powerful bursts of damage.',
-        characterImage: 'lightning-character.png',
+        characterImage: 'lightning-character.webp',
         abilities: [
             {
                 id: 1,
@@ -140,12 +140,12 @@ export const elements: Element[] = [
     {
         id: 6,
         name: 'Ice',
-        icon: 'ice-icon.png',
+        icon: 'ice-icon.webp',
         color: '#8DDBF4',
         combatStyle: 'Precision & Control',
         description:
             'Manipulate freezing temperatures and crystalline energy. Ice fighters restrict enemy movement and create opportunities for precise attacks.',
-        characterImage: 'ice-character.png',
+        characterImage: 'ice-character.webp',
         abilities: [
             {
                 id: 1,
@@ -167,12 +167,12 @@ export const elements: Element[] = [
     {
         id: 7,
         name: 'Light',
-        icon: 'light-icon.png',
+        icon: 'light-icon.webp',
         color: '#F4D58A',
         combatStyle: 'Protection & Support',
         description:
             'Harness radiant celestial energy. Light fighters balance offensive abilities with protection, recovery and support.',
-        characterImage: 'light-character.png',
+        characterImage: 'light-character.webp',
         abilities: [
             {
                 id: 1,
@@ -194,12 +194,12 @@ export const elements: Element[] = [
     {
         id: 8,
         name: 'Void',
-        icon: 'void-icon.png',
+        icon: 'void-icon.webp',
         color: '#B48ADB',
         combatStyle: 'Disruption & Deception',
         description:
             'Manipulate mysterious energy from beyond the elemental realms. Void fighters disrupt opponents through unpredictable attacks and deception.',
-        characterImage: 'void-character.png',
+        characterImage: 'void-character.webp',
         abilities: [
             {
                 id: 1,

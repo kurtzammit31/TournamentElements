@@ -1,10 +1,10 @@
 import React from 'react';
-import backgroundImage from '../../assets/images/news-background.jpg';
-import tournamentImage from '../../assets/images/news-tournament.jpg';
-import updateImage from '../../assets/images/news-update.jpg';
-import arenaImage from '../../assets/images/news-arena.jpg';
-import abilitiesImage from '../../assets/images/news-abilities.jpg';
-import eventImage from '../../assets/images/news-event.jpg';
+import backgroundImage from '../../assets/images/news-background.webp';
+import tournamentImage from '../../assets/images/news-tournament.webp';
+import updateImage from '../../assets/images/news-update.webp';
+import arenaImage from '../../assets/images/news-arena.webp';
+import abilitiesImage from '../../assets/images/news-abilities.webp';
+import eventImage from '../../assets/images/news-event.webp';
 import Divider from '../Divider/Divider';
 import styles from './LatestNews.module.css';
 
@@ -72,9 +72,8 @@ const LatestNews: React.FC = () => {
                         const isFeatured = index === 0;
 
                         return (
-                            <a
+                            <article
                                 key={article.title}
-                                href="#"
                                 className={`${styles.newsCard} ${isFeatured ? styles.featured : ''}`}
                             >
                                 <img src={article.image} alt="" className={styles.newsImage} loading="lazy" />
@@ -87,26 +86,14 @@ const LatestNews: React.FC = () => {
                                     <p className={styles.date}>{article.date}</p>
                                     <h3 className={styles.newsTitle}>{article.title}</h3>
 
-                                    {/* Only the featured card shows an excerpt and button */}
+                                    {/* Only the featured card shows an excerpt */}
                                     {isFeatured && (
-                                        <>
-                                            <p className={styles.excerpt}>{article.excerpt}</p>
-                                            <span className={styles.readMore}>
-                                                Read More <span aria-hidden="true">→</span>
-                                            </span>
-                                        </>
+                                        <p className={styles.excerpt}>{article.excerpt}</p>
                                     )}
                                 </div>
-                            </a>
+                            </article>
                         );
                     })}
-                </div>
-
-                {/* View all news button */}
-                <div className={styles.viewAll}>
-                    <button type="button" className={styles.viewAllButton}>
-                        View All News <span aria-hidden="true">→</span>
-                    </button>
                 </div>
             </div>
         </section>

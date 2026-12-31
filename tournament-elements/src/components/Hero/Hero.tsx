@@ -1,8 +1,11 @@
 import React, { useRef, useState } from 'react';
-import heroBackground from '../../assets/images/hero-background.jpg';
+import heroBackground from '../../assets/images/hero-background.webp';
 import heroTrailer from '../../assets/videos/hero-trailer.mp4';
 import Divider from '../Divider/Divider';
 import styles from './Hero.module.css';
+
+// True for visitors who asked their device for less motion.
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const Hero: React.FC = () => {
     // Gives direct access to the video element.
@@ -38,7 +41,7 @@ const Hero: React.FC = () => {
                 src={heroTrailer}
                 poster={heroBackground}
                 className={styles.backgroundVideo}
-                autoPlay
+                autoPlay={!prefersReducedMotion}
                 loop
                 muted
                 playsInline
@@ -61,10 +64,10 @@ const Hero: React.FC = () => {
 
                 <p className={styles.tagline}>One Element. One Destiny.</p>
 
-                <button type="button" className={styles.exploreButton}>
+                <a href="#elements" className={styles.exploreButton}>
                     Explore the Tournament
                     <span aria-hidden="true">›</span>
-                </button>
+                </a>
             </div>
 
             {/* Scroll indicator */}

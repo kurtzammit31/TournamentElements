@@ -1,5 +1,5 @@
 import React from 'react';
-import dividerImage from '../../assets/images/section-divider.png';
+import dividerImage from '../../assets/images/section-divider.webp';
 import styles from './Divider.module.css';
 
 // Defines the optional size of the divider.

@@ -48,24 +48,26 @@
         linear-gradient(to bottom, var(--color-primary) 0%, rgba(11, 22, 38, 0.3) 15%, transparent 30%, transparent 80%, var(--color-background) 100%);
 }
 
-/* Game box with a golden glow */
+/* Game box with a golden glow, turned slightly in 3D */
 .coverWrapper {
     position: relative;
     display: flex;
     justify-content: center;
+    perspective: 1400px;
 }
 
 .cover {
     width: min(100%, 420px);
     aspect-ratio: 2 / 3;
     border: 1px solid var(--color-accent);
-    box-shadow: 0 0 25px rgba(212, 180, 119, 0.35), 0 0 60px rgba(212, 180, 119, 0.15);
-    transition: all 0.4s ease;
+    box-shadow: 0 0 25px rgba(212, 180, 119, 0.35), 0 0 60px rgba(212, 180, 119, 0.15), -20px 30px 50px rgba(0, 0, 0, 0.6);
+    transform: rotateY(8deg);
+    transition: all 0.6s ease;
 }
 
 .cover:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 0 35px rgba(212, 180, 119, 0.5), 0 0 80px rgba(212, 180, 119, 0.2);
+    transform: rotateY(4deg) translateY(-6px);
+    box-shadow: 0 0 35px rgba(212, 180, 119, 0.5), 0 0 80px rgba(212, 180, 119, 0.2), -20px 30px 50px rgba(0, 0, 0, 0.6);
 }
 
 .coverImage {
@@ -150,6 +152,13 @@
 .buyButton:hover {
     transform: translateY(-3px);
     filter: drop-shadow(0 0 28px rgba(242, 185, 78, 0.6));
+}
+
+/* Note shown after clicking Buy Now */
+.note {
+    margin-top: 16px;
+    color: var(--color-text);
+    font-size: 14px;
 }
 
 .arrow {
